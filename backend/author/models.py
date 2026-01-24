@@ -15,18 +15,17 @@ class Author(models.Model):
     user = models.OneToOneField(User, on_delete=models.CASCADE, related_name="author")
     slug = models.SlugField(blank=True, null=True)
     profile_pic = models.ImageField(default="default-profile.png", upload_to=upload_to)
-    username = models.CharField(max_length=256, unique=True)
     bio = models.CharField(max_length=256)
     birth_date = models.DateField(blank=True, null=True)
     date_created = models.DateTimeField(auto_now_add=True)
 
     def save(self, *args, **kwargs):
         if not self.slug:
-            self.slug = slugify(self.username)
+            self.slug = slugify(self.user.usenname)
         return super(*args, **kwargs).save()
 
     def __str__(self):
-        return self.username
+        return self.user.username
 
 
 # Create your models here.

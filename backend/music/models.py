@@ -10,9 +10,9 @@ def upload_image_to(instance, filename):
     ext = filename.split(".")[-1].lower()
 
     safe_author = (
-        slugify(instance.author.username)
-        if hasattr(instance.author, "username")
-        else str(instance.author)
+        slugify(instance.author.user.username)
+        if hasattr(instance.author.user, "username")
+        else str(instance.author.user)
     )
     
     safe_title = slugify(instance.title)
@@ -20,7 +20,6 @@ def upload_image_to(instance, filename):
     unique_filename = f"{uuid.uuid4().hex}.{ext}"
     return os.path.join('songs', safe_author, safe_title, unique_filename)
 
-    return f"{instance.author}/{instance.title}/{filename}"
 
 
 def upload_song_to(instance, filename):
@@ -55,3 +54,7 @@ class Song(models.Model):
         if not self.slug:
             self.slug = slugify(self.title)
         return super(*args, **kwargs).save()
+
+
+    def __str__(self):
+        return f"{self.author}: {self.title}".title()

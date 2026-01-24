@@ -1,6 +1,6 @@
 from django.shortcuts import render
 from rest_framework.viewsets import ModelViewSet
-from .serializers import SongListSerializer, SongCreateSerializer
+from .serializers import SongListSerializer
 from rest_framework import status
 from .permissions import IsAuthorOrViewOnly
 from rest_framework.permissions import IsAuthenticatedOrReadOnly, AllowAny, IsAuthenticated, SAFE_METHODS

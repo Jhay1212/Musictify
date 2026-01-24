@@ -18,6 +18,7 @@ class SongListSerializer(TimeStampSerializer):
             'author',
             'date_created'
         ]
+        read_only_field = ['id', 'slug', 'date_created']
         
     def get_song_details(self, obj):
         return f"{obj.author.fullname}: {obj.title}" 
@@ -31,6 +32,3 @@ class SongDetailSerializer(TimeStampSerializer):
         read_only_fields = ['id', 'date_created', 'date_updated']
 
 
-class SongCreateSerializer(serializers.ModelSerializer):
-    class Meta:
-        model = Song
